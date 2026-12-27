@@ -1,3 +1,4 @@
+import {exactLive84} from './seo-rebuild-approved-additions.mjs';
 /** RECOVERY P4.1 — release-gate reconciliation audit. Pure Node.js. */
 import fs from 'fs';
 import path from 'path';
@@ -86,7 +87,7 @@ for (const [p,rec] of Object.entries(pages)) {
   if (hash !== rec.astroFileSha256) {
     const topic = approvedInsertions.get(p);
     let approved = false;
-    if (stagingBatch1 && topic) {
+    if ((stagingBatch1 || exactLive84(p, actual)) && topic) {
       const insertion = '  <FieldInspectionCases topic="' + topic + '" />\\n\\n'.replaceAll('\\n','\n');
       const removeExactlyOnce = (text, needle) => text.split(needle).length === 2 ? text.replace(needle,'') : null;
       const withoutImport = removeExactlyOnce(actual, componentImport);
