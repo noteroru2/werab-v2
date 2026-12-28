@@ -528,7 +528,7 @@ export function runContentCopyAudit() {
       copySource = astroRaw.replace(inbound, '');
       if (sha256(copySource) !== '3d1344adb66effbb691046c3754e1c31f77417dc69bf6c006d5bda20c3efd958') throw Error('Homepage drift');
       const guide = fs.readFileSync(path.join(rootDir, 'src/pages/guides/mixed-devices-one-offer.astro'), 'utf8');
-      if (sha256(guide) !== 'b7cd3410a1865890d494b1c6fa4b8764816b2688f684ec91daad26d4c6b01ebc') throw Error('Guide drift');
+      if (sha256(guide) !== '25119e8e9504a84ca1e0a394701570b58e955960a50b9b6c4b6809f98ae8ef86') throw Error('Guide drift');
     }
     const normAstro = normalizeAstro(copySource);
 
