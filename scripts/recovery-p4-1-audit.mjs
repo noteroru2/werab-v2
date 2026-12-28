@@ -45,9 +45,10 @@ function buildState() {
 const {states,rules,gone,mf} = buildState();
 const counts = {};
 for (const s of states.values()) counts[s] = (counts[s] || 0) + 1;
-const expected = {INDEX:86,HOLD_NOINDEX:31,DRAFT:29,REDIRECT:53,GONE:206};
+const expected = {INDEX:87,HOLD_NOINDEX:31,DRAFT:29,REDIRECT:53,GONE:206};
 for (const [k,v] of Object.entries(expected)) if ((counts[k]||0)!==v) blockers.push(`Lifecycle ${k}: ${counts[k]||0} != ${v}`);
-if (states.size !== 405) blockers.push(`Controlled URLs ${states.size} != 405`);
+if (states.get("/guides/mixed-devices-one-offer/") !== "INDEX") throw new Error("Missing RC89 comparison guide");
+if (states.size !== 406) blockers.push(`Controlled URLs ${states.size} != 406`);
 
 // Utility-policy links are intentionally crawlable noindex pages, not topical INDEX targets.
 for (const p of ['/terms/','/privacy-policy/']) {

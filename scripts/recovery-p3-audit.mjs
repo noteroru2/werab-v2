@@ -20,7 +20,7 @@ const corePages=[
   ['src/pages/รับซื้อกล้อง.astro','/รับซื้อกล้อง/']
 ];
 const trustPages=['/เกี่ยวกับเรา/','/ความน่าเชื่อถือ/'];
-const expected={INDEX:86,HOLD_NOINDEX:31,DRAFT:29,REDIRECT:53,GONE:206};
+const expected={INDEX:87,HOLD_NOINDEX:31,DRAFT:29,REDIRECT:53,GONE:206};
 
 function parseExplicit(text){const m=new Map(); const re=/\{\s*path:\s*['"]([^'"]+)['"][\s\S]*?state:\s*['"]([A-Z_]+)['"][\s\S]*?\}/g; for(const x of text.matchAll(re))m.set(x[1],x[2]); return m;}
 function parseMapped(text,name){const re=new RegExp(`export const ${name}:[\\s\\S]*?= \\[([\\s\\S]*?)\\]\\.map\\(p => \\(\\{([\\s\\S]*?)\\}\\)\\);`); const m=text.match(re); if(!m)return[]; const st=(m[2].match(/state:\s*'([A-Z_]+)'/)||[])[1]; return [...m[1].matchAll(/['"]([^'"]+)['"]/g)].map(x=>[x[1],st]);}
@@ -28,7 +28,8 @@ function build(){const mf=read('src/config/seo/manifest.ts'), pl=read('src/confi
 const {states,rules,mf}=build();
 const counts={}; for(const s of states.values())counts[s]=(counts[s]||0)+1;
 for(const [k,v] of Object.entries(expected)) if((counts[k]||0)!==v) blockers.push(`Lifecycle ${k}: ${counts[k]||0} != ${v}`);
-if(states.size!==405) blockers.push(`Controlled URL total ${states.size} != 405`);
+if (states.get("/guides/mixed-devices-one-offer/") !== "INDEX") throw new Error("Missing RC89 comparison guide");
+if(states.size!==406) blockers.push(`Controlled URL total ${states.size} != 406`);
 
 for(const [file,url] of corePages){
   if(states.get(url)!=='INDEX') blockers.push(`Core money page not INDEX: ${url}`);

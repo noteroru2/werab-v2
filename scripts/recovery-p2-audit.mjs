@@ -41,7 +41,8 @@ const {states,rules,gp,mf}=build(); const blockers=[]; const counts={}; for(cons
 if((counts.INDEX||0)<expected.INDEX)blockers.push(`Lifecycle INDEX regressed: ${counts.INDEX||0} < ${expected.INDEX}`);
 if((counts.HOLD_NOINDEX||0)>expected.HOLD_NOINDEX)blockers.push(`Lifecycle HOLD_NOINDEX regressed: ${counts.HOLD_NOINDEX||0} > ${expected.HOLD_NOINDEX}`);
 for(const k of ['DRAFT','REDIRECT','GONE'])if((counts[k]||0)!==expected[k])blockers.push(`Lifecycle ${k}: ${counts[k]||0} != ${expected[k]}`);
-if(states.size!==405)blockers.push(`Controlled URL total ${states.size} != 405`);
+if (states.get("/guides/mixed-devices-one-offer/") !== "INDEX") throw new Error("Missing RC89 comparison guide");
+if(states.size!==406)blockers.push(`Controlled URL total ${states.size} != 406`);
 for(const p of support){if(states.get(p)!=='INDEX')blockers.push(`P2 support not INDEX: ${p} (${states.get(p)||'UNREGISTERED'})`); const f=mdPath(p); if(!fs.existsSync(path.join(root,f)))blockers.push(`Missing content: ${f}`); else {const raw=read(f),b=body(raw); if(!/state:\s*INDEX/.test(raw)||!/contentStatus:\s*READY/.test(raw))blockers.push(`Frontmatter not INDEX/READY: ${f}`); if(b.length<900)blockers.push(`Support content too short: ${f} (${b.length})`); if(!/parent:\s*['"]?\//.test(raw))blockers.push(`Missing parent: ${f}`); const rel=(raw.match(/relatedPages:[\s\S]*?(?=\n\w|\n---)/)||[''])[0]; if((rel.match(/- "/g)||rel.match(/- '\//g)||[]).length<0){} }}
 for(const p of coreOwners)if(states.get(p)!=='INDEX')blockers.push(`Core owner not INDEX: ${p}`);
 for(const [src,target] of consolidations){const r=rules.find(x=>x.source===src); if(!r)blockers.push(`Missing P2 redirect: ${src}`); else if(r.target!==target)blockers.push(`Wrong P2 redirect: ${src} -> ${r.target}; expected ${target}`); if(states.get(target)!=='INDEX')blockers.push(`P2 redirect target not INDEX: ${target}`);}
