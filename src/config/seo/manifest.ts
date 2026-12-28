@@ -15,6 +15,22 @@ import { normalizePath } from '../../lib/seo/normalize';
  */
 export const APPROVED_INDEX_PAGES: SeoManifestRecord[] = [
   {
+    path: '/guides/mixed-devices-one-offer/',
+    state: 'INDEX',
+    pageType: 'guide',
+    contentCluster: 'general',
+    primaryIntent: 'price_check',
+    canonical: 'self',
+    parent: '/',
+    relatedPages: ["/เช็กราคาก่อนขาย/","/สภาพสินค้า/ไม่มีอุปกรณ์/"],
+    title: 'ขายไอทีหลายชิ้นรวมกัน เทียบข้อเสนอเหมาชุดกับแยกชิ้นอย่างไร',
+    description: 'วิธีอ่านข้อเสนอรับซื้ออุปกรณ์หลายชิ้นให้เทียบกันได้ ตรวจว่ารวมอะไรไว้บ้าง และแยกมูลค่าอุปกรณ์ที่ใช้ร่วมกันออกจากยอดรวม',
+    h1: 'ขายไอทีหลายชิ้นรวมกัน เทียบข้อเสนอเหมาชุดกับแยกชิ้นอย่างไร',
+    gscPriority: 'medium',
+    contentStatus: 'READY',
+    lastmod: '2026-12-28'
+  },
+  {
     path: '/',
     state: 'INDEX',
     pageType: 'hub',
