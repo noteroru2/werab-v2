@@ -519,7 +519,18 @@ export function runContentCopyAudit() {
 
     // Normalization & Body Copy Comparison
     const normApproved = normalizeApproved(approvedRaw);
-    const normAstro = normalizeAstro(astroRaw);
+    // RC89 adds exactly one homepage link. Check the insertion and recover
+    // the previous source byte-for-byte before comparing the original copy.
+    let copySource = astroRaw;
+    if (page.path === '/') {
+      const inbound = "<aside style=\"max-width:72rem;margin:1rem auto;padding:1rem;text-align:center\"><a style=\"text-decoration:underline;text-underline-offset:4px\" href=\"/guides/mixed-devices-one-offer/\">อ่านคู่มือเพิ่มเติม • ขายไอทีหลายชิ้นรวมกัน เทียบข้อเสนอเหมาชุดกับแยกชิ้นอย่างไร</a></aside>\n";
+      if (astroRaw.split(inbound).length !== 2) throw Error('Expected one RC89 link');
+      copySource = astroRaw.replace(inbound, '');
+      if (sha256(copySource) !== '3d1344adb66effbb691046c3754e1c31f77417dc69bf6c006d5bda20c3efd958') throw Error('Homepage drift');
+      const guide = fs.readFileSync(path.join(rootDir, 'src/pages/guides/mixed-devices-one-offer.astro'), 'utf8');
+      if (sha256(guide) !== '34b2b116ceffab198842240bc75338761acec6a0870621033f4e8ca10701e506') throw Error('Guide drift');
+    }
+    const normAstro = normalizeAstro(copySource);
 
     const approvedHash = sha256(normApproved);
     const implementedHash = sha256(normAstro);

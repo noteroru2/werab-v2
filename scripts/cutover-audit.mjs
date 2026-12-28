@@ -274,7 +274,8 @@ for (const [pathUrl, record] of SEO_MANIFEST_MAP.entries()) {
   }
 }
 
-const expectedReleaseIndexCount = 86;
+if (SEO_MANIFEST_MAP.get("/guides/mixed-devices-one-offer/")?.state !== "INDEX") throw new Error("Missing RC89 comparison guide");
+const expectedReleaseIndexCount = 87;
 if (indexCount !== expectedReleaseIndexCount) {
   blockers.push(`Active INDEX page count is ${indexCount}, expected exactly ${expectedReleaseIndexCount} for RECOVERY P4!`);
 }
